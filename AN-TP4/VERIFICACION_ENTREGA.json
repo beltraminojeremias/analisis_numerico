@@ -1,0 +1,190 @@
+{
+  "fecha": "2026-09-08",
+  "estado": "aprobado",
+  "python": "3.13.14",
+  "operaciones_numericas_conservadas": true,
+  "modulos_con_ajustes_de_ejecucion_y_lectura_de_figuras": [
+    "tp4_analisis.py",
+    "tp4_revision_r2.py",
+    "figuras_informe_r2.py"
+  ],
+  "prueba": "Ejecución de completo desde una copia en otra carpeta, con los archivos de entrada de la entrega.",
+  "json_comparados": [
+    "polinomios_anexo.json",
+    "resumen.json",
+    "validaciones.json"
+  ],
+  "arreglos_comparados": 49,
+  "diferencia_maxima_arreglos": 0.0,
+  "csv_comparados": [
+    "modelado.csv",
+    "validacion_4.csv",
+    "validacion_A.csv",
+    "validacion_B.csv"
+  ],
+  "videos_generados_y_medidos": [
+    {
+      "caso": "A",
+      "cuadros": 750,
+      "bytes": 42507205,
+      "sha256": "474c348216588cc66375e63ef07f8088fa71481955db201eb240322cbc019111",
+      "identico_al_video_de_referencia": true
+    },
+    {
+      "caso": "B",
+      "cuadros": 750,
+      "bytes": 41937503,
+      "sha256": "7d18f61c460e7095bb42eb58a122cbf1611b8180a1a6dbfb3bd1503b9bc4db7c",
+      "identico_al_video_de_referencia": true
+    },
+    {
+      "caso": "4",
+      "cuadros": 3316,
+      "bytes": 164164674,
+      "sha256": "ad8b8ec2d46346263b30f813f3b6813ece753ad065299796b05c89dffffc636d",
+      "identico_al_video_de_referencia": true
+    }
+  ],
+  "figuras_identicas_a_referencia": [
+    "01_diagrama.png",
+    "02_trayectoria.png",
+    "03_escala_rapidez.png",
+    "04_modelos_mapa.png",
+    "05_modelos_plano.png",
+    "06_componentes.png",
+    "07_arco_cuerda.png",
+    "08_cuadros_ab.png",
+    "09_validacion_ab.png",
+    "10_suavizado_real.png",
+    "11_dinamica_real.png",
+    "12_validacion_real.png"
+  ],
+  "prueba_rapida": "El comando comprobar reprodujo 22 arreglos, polinomios, dos series de 750 muestras y nueve pares reales.",
+  "informe_original_conservado": "La huella coincide con el informe vigente de 37 páginas; sólo cambió su introducción.",
+  "regresion_figuras": {
+    "estado": "aprobado",
+    "sistema": "win32",
+    "python": "3.13.14",
+    "pruebas": [
+      {
+        "caso": "predeterminado",
+        "segundos": 10.97,
+        "codigo_salida": 0,
+        "figuras_identicas_a_r2": [
+          "01_diagrama.png",
+          "02_trayectoria.png",
+          "03_escala_rapidez.png",
+          "04_modelos_mapa.png",
+          "05_modelos_plano.png",
+          "06_componentes.png",
+          "07_arco_cuerda.png",
+          "08_cuadros_ab.png",
+          "09_validacion_ab.png",
+          "10_suavizado_real.png",
+          "11_dinamica_real.png",
+          "12_validacion_real.png"
+        ]
+      },
+      {
+        "caso": "solo_figuras",
+        "segundos": 9.85,
+        "codigo_salida": 0,
+        "figuras_identicas_a_r2": [
+          "01_diagrama.png",
+          "02_trayectoria.png",
+          "03_escala_rapidez.png",
+          "04_modelos_mapa.png",
+          "05_modelos_plano.png",
+          "06_componentes.png",
+          "07_arco_cuerda.png",
+          "08_cuadros_ab.png",
+          "09_validacion_ab.png",
+          "10_suavizado_real.png",
+          "11_dinamica_real.png",
+          "12_validacion_real.png"
+        ]
+      },
+      {
+        "caso": "modulo_figuras_directo",
+        "segundos": 9.81,
+        "codigo_salida": 0,
+        "figuras_identicas_a_r2": [
+          "01_diagrama.png",
+          "02_trayectoria.png",
+          "03_escala_rapidez.png",
+          "04_modelos_mapa.png",
+          "05_modelos_plano.png",
+          "06_componentes.png",
+          "07_arco_cuerda.png",
+          "08_cuadros_ab.png",
+          "09_validacion_ab.png",
+          "10_suavizado_real.png",
+          "11_dinamica_real.png",
+          "12_validacion_real.png"
+        ]
+      },
+      {
+        "caso": "modulo_analisis_directo",
+        "segundos": 10.51,
+        "codigo_salida": 0,
+        "figuras_identicas_a_r2": [
+          "01_diagrama.png",
+          "02_trayectoria.png",
+          "03_escala_rapidez.png",
+          "04_modelos_mapa.png",
+          "05_modelos_plano.png",
+          "06_componentes.png",
+          "07_arco_cuerda.png",
+          "08_cuadros_ab.png",
+          "09_validacion_ab.png",
+          "10_suavizado_real.png",
+          "11_dinamica_real.png",
+          "12_validacion_real.png"
+        ]
+      },
+      {
+        "caso": "modulo_r2_calculo",
+        "segundos": 10.7,
+        "codigo_salida": 0,
+        "figuras_identicas_a_r2": [
+          "01_diagrama.png",
+          "02_trayectoria.png",
+          "03_escala_rapidez.png",
+          "04_modelos_mapa.png",
+          "05_modelos_plano.png",
+          "06_componentes.png",
+          "07_arco_cuerda.png",
+          "08_cuadros_ab.png",
+          "09_validacion_ab.png",
+          "10_suavizado_real.png",
+          "11_dinamica_real.png",
+          "12_validacion_real.png"
+        ]
+      },
+      {
+        "caso": "completo",
+        "segundos": 149.06,
+        "codigo_salida": 0,
+        "figuras_identicas_a_r2": [
+          "01_diagrama.png",
+          "02_trayectoria.png",
+          "03_escala_rapidez.png",
+          "04_modelos_mapa.png",
+          "05_modelos_plano.png",
+          "06_componentes.png",
+          "07_arco_cuerda.png",
+          "08_cuadros_ab.png",
+          "09_validacion_ab.png",
+          "10_suavizado_real.png",
+          "11_dinamica_real.png",
+          "12_validacion_real.png"
+        ]
+      },
+      {
+        "caso": "comprobar",
+        "segundos": 1.7,
+        "codigo_salida": 0
+      }
+    ]
+  }
+}

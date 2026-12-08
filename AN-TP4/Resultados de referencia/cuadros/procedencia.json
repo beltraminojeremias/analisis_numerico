@@ -1,0 +1,14 @@
+{
+  "A": {
+    "cuadro": 180,
+    "tiempo_s": 6,
+    "sha256_video_origen": "474c348216588cc66375e63ef07f8088fa71481955db201eb240322cbc019111",
+    "sha256_png": "52a1b77121e21ef85848f2d9b8bf7686899a65564a50539451fce90881ad3a41"
+  },
+  "B": {
+    "cuadro": 180,
+    "tiempo_s": 6,
+    "sha256_video_origen": "7d18f61c460e7095bb42eb58a122cbf1611b8180a1a6dbfb3bd1503b9bc4db7c",
+    "sha256_png": "a260bf093db3d1593e8c0a02aa0c43680f112a7a12a665bfad82d33a00cbab72"
+  }
+}

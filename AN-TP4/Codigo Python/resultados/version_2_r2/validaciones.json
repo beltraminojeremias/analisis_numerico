@@ -1,0 +1,29 @@
+{
+  "A": {
+    "position_rmse": 0.79933627786275,
+    "z_rmse": 0.002252866650589466,
+    "intended_speed_mean": 320.68294640966775,
+    "intended_speed_cv": 0.017950578711470114,
+    "measured_speed_mean": 320.71490933742234,
+    "measured_speed_cv": 0.024843068879039615,
+    "frames": 750
+  },
+  "B": {
+    "position_rmse": 0.9873355517594018,
+    "z_rmse": 0.0029111479367196088,
+    "intended_speed_mean": 320.68294640966775,
+    "intended_speed_cv": 0.017950578711470114,
+    "measured_speed_mean": 320.66318977627293,
+    "measured_speed_cv": 0.02778713987542601,
+    "frames": 750
+  },
+  "4": {
+    "position_rmse": 0.7221798477818182,
+    "z_rmse": 0.0030120309658551283,
+    "intended_speed_mean": 70.60934460788557,
+    "intended_speed_cv": 0.690170851245433,
+    "measured_speed_mean": 70.70499949427693,
+    "measured_speed_cv": 0.6911930607453767,
+    "frames": 3316
+  }
+}

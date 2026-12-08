@@ -1,0 +1,5 @@
+# Dependencias directas del código; versiones del entorno usado para R2.
+# Instalación: python -m pip install -r requirements.txt
+numpy==2.5.2
+opencv-python==5.0.0.93
+matplotlib==3.11.1

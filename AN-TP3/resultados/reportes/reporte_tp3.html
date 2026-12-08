@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TP3 Analisis Numerico - Reporte experimental</title>
+  <style>
+    :root {
+      --ink: #202124;
+      --muted: #5f6368;
+      --line: #d7dce2;
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --accent: #0f766e;
+      --accent-soft: #64748b;
+      --bad: #b42318;
+      --ok-bg: #eefbf5;
+      --bad-bg: #fff1f0;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+    }
+    header {
+      padding: 28px 32px 18px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+    h1, h2 {
+      margin: 0 0 10px;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: 28px;
+    }
+    h2 {
+      font-size: 20px;
+    }
+    .lead, .muted, .legend {
+      color: var(--muted);
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+    .metric, .case {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .metric {
+      padding: 14px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      margin-top: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 4px;
+      background: white;
+      font-size: 13px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #eef2f6;
+      font-weight: 700;
+    }
+    tr.ok td:first-child {
+      border-left: 4px solid var(--accent);
+    }
+    tr.bad {
+      background: var(--bad-bg);
+    }
+    tr.bad td:first-child {
+      border-left: 4px solid var(--bad);
+    }
+    .case {
+      padding: 18px;
+      margin-top: 18px;
+    }
+    figure {
+      margin: 14px 0;
+    }
+    figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    figcaption {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin: 10px 0;
+      color: var(--muted);
+    }
+    .metrics strong {
+      color: var(--ink);
+    }
+    .chart {
+      width: 100%;
+      max-height: 260px;
+      margin-top: 8px;
+    }
+    .chart-bg {
+      fill: #fbfcfd;
+      stroke: var(--line);
+    }
+    .axis {
+      stroke: #9aa4b2;
+      stroke-width: 1;
+    }
+    .line-main, .line-soft {
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .line-main {
+      stroke: var(--accent);
+    }
+    .line-soft {
+      stroke: var(--accent-soft);
+      opacity: .72;
+    }
+    .main-dot, .soft-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin: 0 5px 0 14px;
+    }
+    .main-dot {
+      background: var(--accent);
+    }
+    .soft-dot {
+      background: var(--accent-soft);
+    }
+    .note {
+      border-left: 4px solid #d97706;
+      background: #fff7ed;
+      padding: 8px 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TP3 Analisis Numerico - Reporte experimental</h1>
+    <p class="lead">Primera version del laboratorio para probar el metodo hibrido, estimar costos y reunir evidencia para el informe.</p>
+  </header>
+  <main>
+    <section class="summary">
+      <div class="metric">Casos<strong>17</strong></div>
+      <div class="metric">Exitosas<strong>17</strong></div>
+      <div class="metric">Fallidas<strong>0</strong></div>
+      <div class="metric">Costo llamadas<strong>988</strong></div>
+      <div class="metric">Multas<strong>0</strong></div>
+      <div class="metric">Costo total<strong>988</strong></div>
+    </section>
+
+    <section class="case">
+      <h2>Resumen por funcion</h2>
+      <table>
+        <thead><tr><th>Funcion</th><th>Descripcion</th><th>Raiz</th><th>Error abs.</th><th>Comunes</th><th>Derivadas</th><th>Costo</th><th>Multa</th><th>Estado</th></tr></thead>
+        <tbody><tr class='ok'><td>F1</td><td>Raiz multiple par</td><td>1.5</td><td>0</td><td>3</td><td>0</td><td>3</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F2</td><td>Raiz multiple impar</td><td>0.75</td><td>0</td><td>4</td><td>0</td><td>4</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F3</td><td>Potencia alta</td><td>0.4328761281083</td><td>1.332e-15</td><td>16</td><td>13</td><td>42</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F4</td><td>Funcion oscilatoria</td><td>0.22879322146006</td><td>1.665e-16</td><td>9</td><td>5</td><td>19</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F5</td><td>Tangente</td><td>1.1322677252729</td><td>2.665e-15</td><td>9</td><td>6</td><td>21</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F6</td><td>Seno hiperbolico</td><td>1.0596684731221</td><td>2.442e-15</td><td>12</td><td>9</td><td>30</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F7</td><td>Exponencial decreciente</td><td>1.151292546497</td><td>2.22e-16</td><td>64</td><td>61</td><td>186</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F8</td><td>Logaritmo cerca del borde</td><td>2.0067379469991</td><td>1.776e-15</td><td>52</td><td>47</td><td>146</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F9</td><td>Cuadratica desplazada al cuadrado</td><td>1.2313520073549</td><td>1.776e-15</td><td>10</td><td>6</td><td>22</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F10</td><td>Producto polinomico</td><td>5.0004163054984</td><td>4.441e-15</td><td>9</td><td>5</td><td>19</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F11</td><td>Exponencial menos coseno</td><td>2.2386538298338</td><td>8.704e-13</td><td>46</td><td>21</td><td>142</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F12</td><td>Raiz cubica</td><td>2.0000000000005</td><td>4.508e-13</td><td>41</td><td>23</td><td>120</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F13</td><td>Racional</td><td>0.62678900627326</td><td>0</td><td>10</td><td>5</td><td>20</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F14</td><td>Polinomio de quinto grado</td><td>2.0199891864747</td><td>3.553e-15</td><td>10</td><td>6</td><td>22</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F15</td><td>Exponencial amortiguada oscilatoria</td><td>0.49973766656903</td><td>4.441e-16</td><td>7</td><td>3</td><td>13</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F16</td><td>Arcotangente desplazada</td><td>1250.5503346721</td><td>6.821e-13</td><td>35</td><td>16</td><td>103</td><td>0</td><td>exitosa</td></tr><tr class='ok'><td>F17</td><td>Saturacion racional con intervalo grande</td><td>9998.9999999977</td><td>2.281e-09</td><td>28</td><td>24</td><td>76</td><td>0</td><td>exitosa</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="case">
+      <h2>Graficos globales</h2>
+      <figure><img src='../graficos/resumen_costos.png' alt='Costo total por funcion'><figcaption>Costo total por funcion</figcaption></figure><figure><img src='../graficos/llamadas_por_tipo.png' alt='Llamadas por tipo'><figcaption>Llamadas por tipo</figcaption></figure><figure><img src='../graficos/errores_absolutos.png' alt='Errores absolutos'><figcaption>Errores absolutos</figcaption></figure>
+    </section>
+
+    
+            <section class="case">
+              <h2>F1 - Raiz multiple par</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>1.5</strong></span>
+                <span>Error abs.: <strong>0</strong></span>
+                <span>Costo: <strong>3</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f1.png' alt='Convergencia F1'><figcaption>Convergencia y error aproximado para F1</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,192.0" class="line-main" />
+      <polyline points="28.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Punto medio</td><td>1</td><td>2</td><td>1.5</td><td>0</td><td>0</td><td>Raiz exacta en punto medio</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F2 - Raiz multiple impar</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>0.75</strong></span>
+                <span>Error abs.: <strong>0</strong></span>
+                <span>Costo: <strong>4</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f2.png' alt='Convergencia F2'><figcaption>Convergencia y error aproximado para F2</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,192.0" class="line-main" />
+      <polyline points="28.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Evaluacion directa</td><td>0.5</td><td>1</td><td>0.75</td><td>0</td><td>0.25</td><td>Raiz exacta</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F3 - Potencia alta</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>0.4328761281083</strong></span>
+                <span>Error abs.: <strong>1.332e-15</strong></span>
+                <span>Costo: <strong>42</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f3.png' alt='Convergencia F3'><figcaption>Convergencia y error aproximado para F3</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,192.0 86.7,148.2 145.3,113.7 204.0,87.5 262.7,68.4 321.3,55.5 380.0,28.0 438.7,34.5 497.3,35.1 556.0,35.1 614.7,35.1 673.3,45.3 732.0,35.1" class="line-main" />
+      <polyline points="28.0,28.0 86.7,158.5 145.3,165.7 204.0,171.9 262.7,177.5 321.3,182.1 380.0,171.0 438.7,187.1 497.3,191.5 556.0,192.0 614.7,192.0 673.3,184.2 732.0,184.2" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Regula-Falsi</td><td>0.25</td><td>0.5</td><td>0.25</td><td>-9.976e-05</td><td>0.25</td><td>Interpolacion aceptada</td></tr><tr><td>2</td><td>Regula-Falsi</td><td>0.301103</td><td>0.5</td><td>0.301102882267</td><td>-9.816e-05</td><td>0.0511</td><td>Interpolacion aceptada</td></tr><tr><td>3</td><td>Regula-Falsi</td><td>0.341237</td><td>0.5</td><td>0.341237300353</td><td>-9.269e-05</td><td>0.04013</td><td>Interpolacion aceptada</td></tr><tr><td>4</td><td>Regula-Falsi</td><td>0.371834</td><td>0.5</td><td>0.371834457168</td><td>-8.121e-05</td><td>0.0306</td><td>Interpolacion aceptada</td></tr><tr><td>5</td><td>Regula-Falsi</td><td>0.394005</td><td>0.5</td><td>0.394004613367</td><td>-6.448e-05</td><td>0.02217</td><td>Interpolacion aceptada</td></tr><tr><td>6</td><td>Newton controlado</td><td>0.409099</td><td>0.5</td><td>0.409099267732</td><td>-4.628e-05</td><td>0.01509</td><td>Paso abierto aceptado</td></tr><tr><td>7</td><td>Newton controlado</td><td>0.409099</td><td>0.441142</td><td>0.441142012024</td><td>2.313e-05</td><td>0.03204</td><td>Paso abierto aceptado</td></tr><tr><td>8</td><td>Newton controlado</td><td>0.409099</td><td>0.433609</td><td>0.433608717761</td><td>1.877e-06</td><td>0.007533</td><td>Paso abierto aceptado</td></tr><tr><td>9</td><td>Newton controlado</td><td>0.409099</td><td>0.432882</td><td>0.432882297472</td><td>1.568e-08</td><td>0.0007264</td><td>Paso abierto aceptado</td></tr><tr><td>10</td><td>Newton controlado</td><td>0.409099</td><td>0.432876</td><td>0.43287612865</td><td>1.377e-12</td><td>6.169e-06</td><td>Paso abierto aceptado</td></tr><tr><td>11</td><td>Biseccion</td><td>0.409099</td><td>0.432876</td><td>0.432876128108</td><td>2.285e-17</td><td>5.417e-10</td><td>Evita falso estancamiento</td></tr><tr><td>12</td><td>Regula-Falsi</td><td>0.420988</td><td>0.432876</td><td>0.42098769792</td><td>-2.639e-05</td><td>0.01189</td><td>Interpolacion aceptada</td></tr><tr><td>13</td><td>Cierre validado</td><td>0.432876</td><td>0.432876</td><td>0.432876128108</td><td>-3.253e-18</td><td>0.01189</td><td>Criterio de parada sin falso positivo</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F4 - Funcion oscilatoria</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>0.22879322146006</strong></span>
+                <span>Error abs.: <strong>1.665e-16</strong></span>
+                <span>Costo: <strong>19</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f4.png' alt='Convergencia F4'><figcaption>Convergencia y error aproximado para F4</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,192.0 168.8,41.4 309.6,28.2 450.4,28.0 591.2,28.0 732.0,28.0" class="line-main" />
+      <polyline points="28.0,28.0 168.8,84.0 309.6,182.5 450.4,191.9 591.2,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Newton controlado</td><td>0.175</td><td>0.25</td><td>0.175</td><td>-0.5748</td><td>0.075</td><td>Paso abierto aceptado</td></tr><tr><td>2</td><td>Newton controlado</td><td>0.224395</td><td>0.25</td><td>0.224395117812</td><td>-0.0411</td><td>0.0494</td><td>Paso abierto aceptado</td></tr><tr><td>3</td><td>Newton controlado</td><td>0.228728</td><td>0.25</td><td>0.22872790069</td><td>-0.0006013</td><td>0.004333</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Newton controlado</td><td>0.228793</td><td>0.25</td><td>0.228793206789</td><td>-1.35e-07</td><td>6.531e-05</td><td>Paso abierto aceptado</td></tr><tr><td>5</td><td>Newton controlado</td><td>0.228793</td><td>0.228793</td><td>0.22879322146</td><td>5.749e-13</td><td>1.467e-08</td><td>Paso abierto aceptado</td></tr><tr><td>6</td><td>Cierre validado</td><td>0.228793</td><td>0.228793</td><td>0.22879322146</td><td>-3.747e-16</td><td>6.248e-14</td><td>Criterio de parada sin falso positivo</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F5 - Tangente</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>1.1322677252729</strong></span>
+                <span>Error abs.: <strong>2.665e-15</strong></span>
+                <span>Costo: <strong>21</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f5.png' alt='Convergencia F5'><figcaption>Convergencia y error aproximado para F5</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,192.0 168.8,28.0 309.6,31.1 450.4,31.1 591.2,111.5 732.0,31.1" class="line-main" />
+      <polyline points="28.0,28.0 168.8,182.3 309.6,191.8 450.4,192.0 591.2,187.2 732.0,187.2" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Newton controlado</td><td>1.125</td><td>1.25</td><td>1.125</td><td>-0.03243</td><td>0.125</td><td>Paso abierto aceptado</td></tr><tr><td>2</td><td>Newton controlado</td><td>1.125</td><td>1.13241</td><td>1.13240571447</td><td>0.0006276</td><td>0.007406</td><td>Paso abierto aceptado</td></tr><tr><td>3</td><td>Newton controlado</td><td>1.125</td><td>1.13227</td><td>1.13226777556</td><td>2.287e-07</td><td>0.0001379</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Biseccion</td><td>1.125</td><td>1.13227</td><td>1.13226772527</td><td>1.299e-12</td><td>5.029e-08</td><td>Evita falso estancamiento</td></tr><tr><td>5</td><td>Regula-Falsi</td><td>1.12863</td><td>1.13227</td><td>1.12863386264</td><td>-0.01637</td><td>0.003634</td><td>Interpolacion aceptada</td></tr><tr><td>6</td><td>Cierre validado</td><td>1.13227</td><td>1.13227</td><td>1.13226772527</td><td>-1.288e-14</td><td>0.003634</td><td>Criterio de parada sin falso positivo</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F6 - Seno hiperbolico</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>1.0596684731221</strong></span>
+                <span>Error abs.: <strong>2.442e-15</strong></span>
+                <span>Costo: <strong>30</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f6.png' alt='Convergencia F6'><figcaption>Convergencia y error aproximado para F6</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,192.0 116.0,28.0 204.0,76.4 292.0,91.1 380.0,92.2 468.0,92.2 556.0,92.2 644.0,142.1 732.0,92.2" class="line-main" />
+      <polyline points="28.0,28.0 116.0,59.3 204.0,152.8 292.0,180.1 380.0,191.1 468.0,192.0 556.0,192.0 644.0,151.6 732.0,151.6" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Newton controlado</td><td>0.875</td><td>1.25</td><td>0.875</td><td>-60.29</td><td>0.375</td><td>Paso abierto aceptado</td></tr><tr><td>2</td><td>Newton controlado</td><td>0.875</td><td>1.17851</td><td>1.17850786522</td><td>81.16</td><td>0.3035</td><td>Paso abierto aceptado</td></tr><tr><td>3</td><td>Newton controlado</td><td>0.875</td><td>1.08891</td><td>1.08890893335</td><td>15.74</td><td>0.0896</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Newton controlado</td><td>0.875</td><td>1.06171</td><td>1.06170557565</td><td>1.024</td><td>0.0272</td><td>Paso abierto aceptado</td></tr><tr><td>5</td><td>Newton controlado</td><td>0.875</td><td>1.05968</td><td>1.05967882239</td><td>0.005175</td><td>0.002027</td><td>Paso abierto aceptado</td></tr><tr><td>6</td><td>Newton controlado</td><td>0.875</td><td>1.05967</td><td>1.05966847344</td><td>1.605e-07</td><td>1.035e-05</td><td>Paso abierto aceptado</td></tr><tr><td>7</td><td>Biseccion</td><td>0.875</td><td>1.05967</td><td>1.05966847312</td><td>7.958e-13</td><td>3.21e-10</td><td>Evita falso estancamiento</td></tr><tr><td>8</td><td>Regula-Falsi</td><td>0.967334</td><td>1.05967</td><td>0.967334236561</td><td>-36.98</td><td>0.09233</td><td>Interpolacion aceptada</td></tr><tr><td>9</td><td>Cierre validado</td><td>1.05967</td><td>1.05967</td><td>1.05966847312</td><td>-1.705e-13</td><td>0.09233</td><td>Criterio de parada sin falso positivo</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F7 - Exponencial decreciente</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>1.151292546497</strong></span>
+                <span>Error abs.: <strong>2.22e-16</strong></span>
+                <span>Costo: <strong>186</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f7.png' alt='Convergencia F7'><figcaption>Convergencia y error aproximado para F7</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,28.0 39.7,69.5 51.5,100.6 63.2,122.8 74.9,138.0 86.7,147.8 98.4,153.9 110.1,157.6 121.9,159.8 133.6,161.0 145.3,161.8 157.1,162.2 168.8,162.4 180.5,162.6 192.3,162.7 204.0,162.7 215.7,162.7 227.5,162.7 239.2,162.8 250.9,162.8 262.7,162.8 274.4,162.8 286.1,162.8 297.9,162.8 309.6,162.8 321.3,162.8 333.1,162.8 344.8,162.8 356.5,162.8 368.3,162.8 380.0,162.8 391.7,162.8 403.5,162.8 415.2,162.8 426.9,162.8 438.7,162.8 450.4,162.8 462.1,162.8 473.9,162.8 485.6,162.8 497.3,162.8 509.1,162.8 520.8,162.8 532.5,162.8 544.3,162.8 556.0,162.8 567.7,162.8 579.5,162.8 591.2,162.8 602.9,192.0 614.7,162.8 626.4,177.4 638.1,162.8 649.9,170.1 661.6,162.8 673.3,166.4 685.1,162.8 696.8,164.6 708.5,162.8 720.3,163.7 732.0,162.8" class="line-main" />
+      <polyline points="28.0,28.0 39.7,156.7 51.5,165.7 63.2,173.1 74.9,179.1 86.7,183.7 98.4,186.8 110.1,188.9 121.9,190.2 133.6,190.9 145.3,191.4 157.1,191.6 168.8,191.8 180.5,191.9 192.3,191.9 204.0,192.0 215.7,192.0 227.5,192.0 239.2,192.0 250.9,192.0 262.7,192.0 274.4,192.0 286.1,192.0 297.9,192.0 309.6,192.0 321.3,192.0 333.1,192.0 344.8,192.0 356.5,192.0 368.3,192.0 380.0,192.0 391.7,192.0 403.5,192.0 415.2,192.0 426.9,192.0 438.7,192.0 450.4,192.0 462.1,192.0 473.9,192.0 485.6,192.0 497.3,192.0 509.1,192.0 520.8,192.0 532.5,192.0 544.3,192.0 556.0,192.0 567.7,192.0 579.5,192.0 591.2,192.0 602.9,167.2 614.7,167.2 626.4,179.6 638.1,179.6 649.9,185.8 661.6,185.8 673.3,188.9 685.1,188.9 696.8,190.4 708.5,190.4 720.3,191.2 732.0,191.2" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Regula-Falsi</td><td>1</td><td>1.5</td><td>1.5</td><td>-9.694e-06</td><td>0.5</td><td>Interpolacion aceptada</td></tr><tr><td>2</td><td>Regula-Falsi</td><td>1</td><td>1.39251</td><td>1.39251239877</td><td>-9.104e-06</td><td>0.1075</td><td>Interpolacion aceptada</td></tr><tr><td>3</td><td>Regula-Falsi</td><td>1</td><td>1.31222</td><td>1.31221889344</td><td>-8e-06</td><td>0.08029</td><td>Interpolacion aceptada</td></tr><tr><td>4</td><td>Regula-Falsi</td><td>1</td><td>1.25467</td><td>1.25466897797</td><td>-6.443e-06</td><td>0.05755</td><td>Interpolacion aceptada</td></tr><tr><td>5</td><td>Regula-Falsi</td><td>1</td><td>1.21545</td><td>1.2154531212</td><td>-4.736e-06</td><td>0.03922</td><td>Interpolacion aceptada</td></tr><tr><td>6</td><td>Regula-Falsi</td><td>1</td><td>1.19003</td><td>1.19003206323</td><td>-3.212e-06</td><td>0.02542</td><td>Interpolacion aceptada</td></tr><tr><td>7</td><td>Regula-Falsi</td><td>1</td><td>1.17422</td><td>1.17422494664</td><td>-2.049e-06</td><td>0.01581</td><td>Interpolacion aceptada</td></tr><tr><td>8</td><td>Regula-Falsi</td><td>1</td><td>1.16469</td><td>1.16469103303</td><td>-1.254e-06</td><td>0.009534</td><td>Interpolacion aceptada</td></tr><tr><td>9</td><td>Regula-Falsi</td><td>1</td><td>1.15906</td><td>1.15905678574</td><td>-7.47e-07</td><td>0.005634</td><td>Interpolacion aceptada</td></tr><tr><td>10</td><td>Regula-Falsi</td><td>1</td><td>1.15577</td><td>1.15576956873</td><td>-4.378e-07</td><td>0.003287</td><td>Interpolacion aceptada</td></tr><tr><td>11</td><td>Regula-Falsi</td><td>1</td><td>1.15387</td><td>1.15386653899</td><td>-2.541e-07</td><td>0.001903</td><td>Interpolacion aceptada</td></tr><tr><td>12</td><td>Regula-Falsi</td><td>1</td><td>1.15277</td><td>1.15276989593</td><td>-1.466e-07</td><td>0.001097</td><td>Interpolacion aceptada</td></tr><tr><td>13</td><td>Regula-Falsi</td><td>1</td><td>1.15214</td><td>1.15213963682</td><td>-8.435e-08</td><td>0.0006303</td><td>Interpolacion aceptada</td></tr><tr><td>14</td><td>Regula-Falsi</td><td>1</td><td>1.15178</td><td>1.15177797893</td><td>-4.843e-08</td><td>0.0003617</td><td>Interpolacion aceptada</td></tr><tr><td>15</td><td>Regula-Falsi</td><td>1</td><td>1.15157</td><td>1.15157063669</td><td>-2.777e-08</td><td>0.0002073</td><td>Interpolacion aceptada</td></tr><tr><td>16</td><td>Regula-Falsi</td><td>1</td><td>1.15145</td><td>1.1514518264</td><td>-1.592e-08</td><td>0.0001188</td><td>Interpolacion aceptada</td></tr><tr><td>17</td><td>Regula-Falsi</td><td>1</td><td>1.15138</td><td>1.15138376638</td><td>-9.118e-09</td><td>6.806e-05</td><td>Interpolacion aceptada</td></tr><tr><td>18</td><td>Regula-Falsi</td><td>1</td><td>1.15134</td><td>1.15134478506</td><td>-5.222e-09</td><td>3.898e-05</td><td>Interpolacion aceptada</td></tr></tbody></table><p class='muted'>Se muestran 18 de 61 iteraciones.</p>
+            </section>
+            
+            <section class="case">
+              <h2>F8 - Logaritmo cerca del borde</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>2.0067379469991</strong></span>
+                <span>Error abs.: <strong>1.776e-15</strong></span>
+                <span>Costo: <strong>146</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f8.png' alt='Convergencia F8'><figcaption>Convergencia y error aproximado para F8</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,28.0 42.7,45.9 57.3,61.4 72.0,74.8 86.7,86.5 101.3,96.8 116.0,105.8 130.7,113.7 145.3,120.6 160.0,126.8 174.7,132.2 189.3,137.1 204.0,141.4 218.7,145.3 233.3,148.8 248.0,151.9 262.7,154.7 277.3,157.2 292.0,159.5 306.7,161.6 321.3,163.4 336.0,165.2 350.7,166.7 365.3,168.1 380.0,169.4 394.7,170.6 409.3,171.7 424.0,172.7 438.7,173.7 453.3,174.5 468.0,175.3 482.7,176.0 497.3,176.7 512.0,177.3 526.7,177.9 541.3,178.5 556.0,179.0 570.7,179.4 585.3,179.9 600.0,180.3 614.7,192.0 629.3,191.5 644.0,190.2 658.7,188.6 673.3,187.8 688.0,187.7 702.7,187.7 717.3,187.7 732.0,187.7" class="line-main" />
+      <polyline points="28.0,28.0 42.7,174.1 57.3,176.5 72.0,178.6 86.7,180.3 101.3,181.8 116.0,183.0 130.7,184.1 145.3,185.0 160.0,185.8 174.7,186.5 189.3,187.1 204.0,187.7 218.7,188.1 233.3,188.5 248.0,188.9 262.7,189.2 277.3,189.5 292.0,189.7 306.7,189.9 321.3,190.1 336.0,190.3 350.7,190.4 365.3,190.6 380.0,190.7 394.7,190.8 409.3,190.9 424.0,191.0 438.7,191.1 453.3,191.1 468.0,191.2 482.7,191.3 497.3,191.3 512.0,191.4 526.7,191.4 541.3,191.5 556.0,191.5 570.7,191.5 585.3,191.6 600.0,191.6 614.7,180.3 629.3,191.5 644.0,190.7 658.7,190.4 673.3,191.2 688.0,191.9 702.7,192.0 717.3,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Regula-Falsi</td><td>2</td><td>2.25</td><td>2.25</td><td>3.614</td><td>0.25</td><td>Interpolacion aceptada</td></tr><tr><td>2</td><td>Regula-Falsi</td><td>2</td><td>2.22275</td><td>2.22274935829</td><td>3.498</td><td>0.02725</td><td>Interpolacion aceptada</td></tr><tr><td>3</td><td>Regula-Falsi</td><td>2</td><td>2.19916</td><td>2.19916245069</td><td>3.386</td><td>0.02359</td><td>Interpolacion aceptada</td></tr><tr><td>4</td><td>Regula-Falsi</td><td>2</td><td>2.17868</td><td>2.17867850373</td><td>3.278</td><td>0.02048</td><td>Interpolacion aceptada</td></tr><tr><td>5</td><td>Regula-Falsi</td><td>2</td><td>2.16083</td><td>2.16083149633</td><td>3.173</td><td>0.01785</td><td>Interpolacion aceptada</td></tr><tr><td>6</td><td>Regula-Falsi</td><td>2</td><td>2.14523</td><td>2.14523281654</td><td>3.071</td><td>0.0156</td><td>Interpolacion aceptada</td></tr><tr><td>7</td><td>Regula-Falsi</td><td>2</td><td>2.13156</td><td>2.13155731354</td><td>2.972</td><td>0.01368</td><td>Interpolacion aceptada</td></tr><tr><td>8</td><td>Regula-Falsi</td><td>2</td><td>2.11953</td><td>2.11953204057</td><td>2.876</td><td>0.01203</td><td>Interpolacion aceptada</td></tr><tr><td>9</td><td>Regula-Falsi</td><td>2</td><td>2.10893</td><td>2.10892713812</td><td>2.783</td><td>0.0106</td><td>Interpolacion aceptada</td></tr><tr><td>10</td><td>Regula-Falsi</td><td>2</td><td>2.09955</td><td>2.09954842551</td><td>2.693</td><td>0.009379</td><td>Interpolacion aceptada</td></tr><tr><td>11</td><td>Regula-Falsi</td><td>2</td><td>2.09123</td><td>2.09123136057</td><td>2.606</td><td>0.008317</td><td>Interpolacion aceptada</td></tr><tr><td>12</td><td>Regula-Falsi</td><td>2</td><td>2.08384</td><td>2.08383609893</td><td>2.521</td><td>0.007395</td><td>Interpolacion aceptada</td></tr><tr><td>13</td><td>Regula-Falsi</td><td>2</td><td>2.07724</td><td>2.07724343974</td><td>2.439</td><td>0.006593</td><td>Interpolacion aceptada</td></tr><tr><td>14</td><td>Regula-Falsi</td><td>2</td><td>2.07135</td><td>2.07135148852</td><td>2.36</td><td>0.005892</td><td>Interpolacion aceptada</td></tr><tr><td>15</td><td>Regula-Falsi</td><td>2</td><td>2.06607</td><td>2.06607290184</td><td>2.283</td><td>0.005279</td><td>Interpolacion aceptada</td></tr><tr><td>16</td><td>Regula-Falsi</td><td>2</td><td>2.06133</td><td>2.06133260566</td><td>2.209</td><td>0.00474</td><td>Interpolacion aceptada</td></tr><tr><td>17</td><td>Regula-Falsi</td><td>2</td><td>2.05707</td><td>2.05706590032</td><td>2.136</td><td>0.004267</td><td>Interpolacion aceptada</td></tr><tr><td>18</td><td>Regula-Falsi</td><td>2</td><td>2.05322</td><td>2.05321688218</td><td>2.067</td><td>0.003849</td><td>Interpolacion aceptada</td></tr></tbody></table><p class='muted'>Se muestran 18 de 49 iteraciones.</p>
+            </section>
+            
+            <section class="case">
+              <h2>F9 - Cuadratica desplazada al cuadrado</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>1.2313520073549</strong></span>
+                <span>Error abs.: <strong>1.776e-15</strong></span>
+                <span>Costo: <strong>22</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f9.png' alt='Convergencia F9'><figcaption>Convergencia y error aproximado para F9</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,192.0 145.3,47.8 262.7,28.0 380.0,29.1 497.3,29.1 614.7,29.1 732.0,29.1" class="line-main" />
+      <polyline points="28.0,28.0 145.3,68.5 262.7,175.0 380.0,191.1 497.3,192.0 614.7,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Regula-Falsi</td><td>1.125</td><td>1.25</td><td>1.125</td><td>-0.09569</td><td>0.125</td><td>Interpolacion aceptada</td></tr><tr><td>2</td><td>Newton controlado</td><td>1.21911</td><td>1.25</td><td>1.21911256243</td><td>-0.01807</td><td>0.09411</td><td>Paso abierto aceptado</td></tr><tr><td>3</td><td>Newton controlado</td><td>1.21911</td><td>1.23206</td><td>1.23205776874</td><td>0.001103</td><td>0.01295</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Newton controlado</td><td>1.21911</td><td>1.23135</td><td>1.23135414515</td><td>3.33e-06</td><td>0.0007036</td><td>Paso abierto aceptado</td></tr><tr><td>5</td><td>Newton controlado</td><td>1.21911</td><td>1.23135</td><td>1.2313520074</td><td>6.255e-11</td><td>2.138e-06</td><td>Paso abierto aceptado</td></tr><tr><td>6</td><td>Newton controlado</td><td>1.23135</td><td>1.23135</td><td>1.23135200735</td><td>-6.661e-16</td><td>4.016e-11</td><td>Paso abierto aceptado</td></tr><tr><td>7</td><td>Cierre validado</td><td>1.23135</td><td>1.23135</td><td>1.23135200735</td><td>2.776e-17</td><td>4.441e-16</td><td>Criterio de parada sin falso positivo</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F10 - Producto polinomico</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>5.0004163054984</strong></span>
+                <span>Error abs.: <strong>4.441e-15</strong></span>
+                <span>Costo: <strong>19</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f10.png' alt='Convergencia F10'><figcaption>Convergencia y error aproximado para F10</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,28.0 168.8,184.1 309.6,192.0 450.4,192.0 591.2,192.0 732.0,192.0" class="line-main" />
+      <polyline points="28.0,28.0 168.8,170.1 309.6,190.9 450.4,192.0 591.2,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Newton controlado</td><td>4.85</td><td>5.025</td><td>5.025</td><td>0.6218</td><td>0.175</td><td>Paso abierto aceptado</td></tr><tr><td>2</td><td>Newton controlado</td><td>4.85</td><td>5.00159</td><td>5.00159461464</td><td>0.0284</td><td>0.02341</td><td>Paso abierto aceptado</td></tr><tr><td>3</td><td>Newton controlado</td><td>4.85</td><td>5.00042</td><td>5.00041920081</td><td>6.961e-05</td><td>0.001175</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Newton controlado</td><td>4.85</td><td>5.00042</td><td>5.00041630555</td><td>1.289e-09</td><td>2.895e-06</td><td>Paso abierto aceptado</td></tr><tr><td>5</td><td>Newton controlado</td><td>5.00042</td><td>5.00042</td><td>5.0004163055</td><td>-1.779e-14</td><td>5.361e-11</td><td>Paso abierto aceptado</td></tr><tr><td>6</td><td>Cierre validado</td><td>5.00042</td><td>5.00042</td><td>5.0004163055</td><td>3.563e-15</td><td>8.882e-16</td><td>Criterio de parada sin falso positivo</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F11 - Exponencial menos coseno</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>2.2386538298338</strong></span>
+                <span>Error abs.: <strong>8.704e-13</strong></span>
+                <span>Costo: <strong>142</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f11.png' alt='Convergencia F11'><figcaption>Convergencia y error aproximado para F11</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,28.0 44.8,110.5 61.5,115.4 78.3,115.5 95.0,115.5 111.8,192.0 128.6,153.7 145.3,134.6 162.1,125.0 178.9,120.2 195.6,117.9 212.4,116.7 229.1,116.1 245.9,115.8 262.7,115.6 279.4,115.5 296.2,115.5 313.0,115.5 329.7,115.5 346.5,115.5 363.2,115.5 380.0,115.5 396.8,115.5 413.5,115.5 430.3,115.5 447.0,115.5 463.8,115.5 480.6,115.5 497.3,115.5 514.1,115.5 530.9,115.5 547.6,115.5 564.4,115.5 581.1,115.5 597.9,115.5 614.7,115.5 631.4,115.5 648.2,115.5 665.0,115.5 681.7,115.5 698.5,115.5 715.2,115.5 732.0,115.5" class="line-main" />
+      <polyline points="28.0,28.0 44.8,135.8 61.5,188.6 78.3,192.0 95.0,192.0 111.8,139.8 128.6,165.9 145.3,179.0 162.1,185.5 178.9,188.7 195.6,190.4 212.4,191.2 229.1,191.6 245.9,191.8 262.7,191.9 279.4,191.9 296.2,192.0 313.0,192.0 329.7,192.0 346.5,192.0 363.2,192.0 380.0,192.0 396.8,192.0 413.5,192.0 430.3,192.0 447.0,192.0 463.8,192.0 480.6,192.0 497.3,192.0 514.1,192.0 530.9,192.0 547.6,192.0 564.4,192.0 581.1,192.0 597.9,192.0 614.7,192.0 631.4,192.0 648.2,192.0 665.0,192.0 681.7,192.0 698.5,192.0 715.2,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Newton controlado</td><td>2</td><td>2.375</td><td>2.375</td><td>1.471</td><td>0.375</td><td>Paso abierto aceptado</td></tr><tr><td>2</td><td>Newton controlado</td><td>2</td><td>2.24644</td><td>2.24644357558</td><td>0.07946</td><td>0.1286</td><td>Paso abierto aceptado</td></tr><tr><td>3</td><td>Newton controlado</td><td>2</td><td>2.23868</td><td>2.2386799469</td><td>0.0002655</td><td>0.007764</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Newton controlado</td><td>2</td><td>2.23865</td><td>2.23865383017</td><td>3.359e-09</td><td>2.612e-05</td><td>Paso abierto aceptado</td></tr><tr><td>5</td><td>Biseccion</td><td>2</td><td>2.23865</td><td>2.23865382983</td><td>1.776e-15</td><td>3.304e-10</td><td>Paso de seguridad</td></tr><tr><td>6</td><td>Biseccion</td><td>2.11933</td><td>2.23865</td><td>2.11932691492</td><td>-1.153</td><td>0.1193</td><td>Paso de seguridad</td></tr><tr><td>7</td><td>Biseccion</td><td>2.17899</td><td>2.23865</td><td>2.17899037238</td><td>-0.5912</td><td>0.05966</td><td>Paso de seguridad</td></tr><tr><td>8</td><td>Biseccion</td><td>2.20882</td><td>2.23865</td><td>2.20882210111</td><td>-0.2994</td><td>0.02983</td><td>Paso de seguridad</td></tr><tr><td>9</td><td>Biseccion</td><td>2.22374</td><td>2.23865</td><td>2.22373796547</td><td>-0.1507</td><td>0.01492</td><td>Paso de seguridad</td></tr><tr><td>10</td><td>Biseccion</td><td>2.2312</td><td>2.23865</td><td>2.23119589765</td><td>-0.07557</td><td>0.007458</td><td>Paso de seguridad</td></tr><tr><td>11</td><td>Biseccion</td><td>2.23492</td><td>2.23865</td><td>2.23492486374</td><td>-0.03785</td><td>0.003729</td><td>Paso de seguridad</td></tr><tr><td>12</td><td>Biseccion</td><td>2.23679</td><td>2.23865</td><td>2.23678934679</td><td>-0.01894</td><td>0.001864</td><td>Paso de seguridad</td></tr><tr><td>13</td><td>Biseccion</td><td>2.23772</td><td>2.23865</td><td>2.23772158831</td><td>-0.009473</td><td>0.0009322</td><td>Paso de seguridad</td></tr><tr><td>14</td><td>Biseccion</td><td>2.23819</td><td>2.23865</td><td>2.23818770907</td><td>-0.004738</td><td>0.0004661</td><td>Paso de seguridad</td></tr><tr><td>15</td><td>Biseccion</td><td>2.23842</td><td>2.23865</td><td>2.23842076945</td><td>-0.002369</td><td>0.0002331</td><td>Paso de seguridad</td></tr><tr><td>16</td><td>Biseccion</td><td>2.23854</td><td>2.23865</td><td>2.23853729964</td><td>-0.001185</td><td>0.0001165</td><td>Paso de seguridad</td></tr><tr><td>17</td><td>Biseccion</td><td>2.2386</td><td>2.23865</td><td>2.23859556474</td><td>-0.0005923</td><td>5.827e-05</td><td>Paso de seguridad</td></tr><tr><td>18</td><td>Biseccion</td><td>2.23862</td><td>2.23865</td><td>2.23862469729</td><td>-0.0002962</td><td>2.913e-05</td><td>Paso de seguridad</td></tr></tbody></table><p class='muted'>Se muestran 18 de 43 iteraciones.</p>
+            </section>
+            
+            <section class="case">
+              <h2>F12 - Raiz cubica</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>2.0000000000005</strong></span>
+                <span>Error abs.: <strong>4.508e-13</strong></span>
+                <span>Costo: <strong>120</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f12.png' alt='Convergencia F12'><figcaption>Convergencia y error aproximado para F12</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,192.0 47.0,28.0 66.1,119.4 85.1,173.1 104.1,143.2 123.1,125.6 142.2,135.4 161.2,141.2 180.2,138.0 199.2,136.1 218.3,137.1 237.3,137.7 256.3,137.4 275.4,137.2 294.4,137.3 313.4,137.4 332.4,137.3 351.5,137.3 370.5,137.3 389.5,137.3 408.5,137.3 427.6,137.3 446.6,137.3 465.6,137.3 484.6,137.3 503.7,137.3 522.7,137.3 541.7,137.3 560.8,137.3 579.8,137.3 598.8,137.3 617.8,137.3 636.9,137.3 655.9,137.3 674.9,137.3 693.9,137.3 713.0,137.3 732.0,137.3" class="line-main" />
+      <polyline points="28.0,28.0 47.0,28.0 66.1,100.6 85.1,138.3 104.1,162.1 123.1,174.4 142.2,182.2 161.2,186.2 180.2,188.8 199.2,190.1 218.3,190.9 237.3,191.4 256.3,191.7 275.4,191.8 294.4,191.9 313.4,191.9 332.4,192.0 351.5,192.0 370.5,192.0 389.5,192.0 408.5,192.0 427.6,192.0 446.6,192.0 465.6,192.0 484.6,192.0 503.7,192.0 522.7,192.0 541.7,192.0 560.8,192.0 579.8,192.0 598.8,192.0 617.8,192.0 636.9,192.0 655.9,192.0 674.9,192.0 693.9,192.0 713.0,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Newton controlado</td><td>1.75</td><td>2.5</td><td>1.75</td><td>-0.63</td><td>0.75</td><td>Paso abierto aceptado</td></tr><tr><td>2</td><td>Regula-Falsi</td><td>1.75</td><td>2.5</td><td>2.49999725001</td><td>0.7937</td><td>0.75</td><td>Interpolacion aceptada</td></tr><tr><td>3</td><td>Newton controlado</td><td>1.75</td><td>2.08187</td><td>2.08186912287</td><td>0.4342</td><td>0.4181</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Regula-Falsi</td><td>1.83626</td><td>2.08187</td><td>1.83625867244</td><td>-0.5471</td><td>0.2456</td><td>Interpolacion aceptada</td></tr><tr><td>5</td><td>Newton controlado</td><td>1.97319</td><td>2.08187</td><td>1.97318851592</td><td>-0.2993</td><td>0.1369</td><td>Paso abierto aceptado</td></tr><tr><td>6</td><td>Regula-Falsi</td><td>1.97319</td><td>2.05362</td><td>2.0536199949</td><td>0.3771</td><td>0.08043</td><td>Interpolacion aceptada</td></tr><tr><td>7</td><td>Newton controlado</td><td>1.97319</td><td>2.00878</td><td>2.00877927595</td><td>0.2063</td><td>0.04484</td><td>Paso abierto aceptado</td></tr><tr><td>8</td><td>Regula-Falsi</td><td>1.98244</td><td>2.00878</td><td>1.98243843954</td><td>-0.2599</td><td>0.02634</td><td>Interpolacion aceptada</td></tr><tr><td>9</td><td>Newton controlado</td><td>1.99712</td><td>2.00878</td><td>1.99712400253</td><td>-0.1422</td><td>0.01469</td><td>Paso abierto aceptado</td></tr><tr><td>10</td><td>Regula-Falsi</td><td>1.99712</td><td>2.00575</td><td>2.00574899712</td><td>0.1791</td><td>0.008625</td><td>Interpolacion aceptada</td></tr><tr><td>11</td><td>Newton controlado</td><td>1.99712</td><td>2.00094</td><td>2.00094087488</td><td>0.09799</td><td>0.004808</td><td>Paso abierto aceptado</td></tr><tr><td>12</td><td>Regula-Falsi</td><td>1.99812</td><td>2.00094</td><td>1.99811525142</td><td>-0.1235</td><td>0.002826</td><td>Interpolacion aceptada</td></tr><tr><td>13</td><td>Newton controlado</td><td>1.99969</td><td>2.00094</td><td>1.99969092531</td><td>-0.06761</td><td>0.001576</td><td>Paso abierto aceptado</td></tr><tr><td>14</td><td>Regula-Falsi</td><td>1.99969</td><td>2.00062</td><td>2.00061514318</td><td>0.08505</td><td>0.0009242</td><td>Interpolacion aceptada</td></tr><tr><td>15</td><td>Newton controlado</td><td>1.99969</td><td>2.0001</td><td>2.0001002561</td><td>0.04646</td><td>0.0005149</td><td>Paso abierto aceptado</td></tr><tr><td>16</td><td>Regula-Falsi</td><td>1.9998</td><td>2.0001</td><td>1.99979650737</td><td>-0.05882</td><td>0.0003037</td><td>Interpolacion aceptada</td></tr><tr><td>17</td><td>Newton controlado</td><td>1.99997</td><td>2.0001</td><td>1.99996621774</td><td>-0.03233</td><td>0.0001697</td><td>Paso abierto aceptado</td></tr><tr><td>18</td><td>Regula-Falsi</td><td>1.99997</td><td>2.00006</td><td>2.00006450257</td><td>0.0401</td><td>9.828e-05</td><td>Interpolacion aceptada</td></tr></tbody></table><p class='muted'>Se muestran 18 de 38 iteraciones.</p>
+            </section>
+            
+            <section class="case">
+              <h2>F13 - Racional</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>0.62678900627326</strong></span>
+                <span>Error abs.: <strong>0</strong></span>
+                <span>Costo: <strong>20</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f13.png' alt='Convergencia F13'><figcaption>Convergencia y error aproximado para F13</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,28.0 145.3,192.0 262.7,167.9 380.0,167.3 497.3,167.3 614.7,167.3 732.0,167.3" class="line-main" />
+      <polyline points="28.0,28.0 145.3,50.7 262.7,171.2 380.0,191.5 497.3,192.0 614.7,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Newton controlado</td><td>0.6</td><td>0.7</td><td>0.7</td><td>0.0198</td><td>0.1</td><td>Paso abierto aceptado</td></tr><tr><td>2</td><td>Newton controlado</td><td>0.613813</td><td>0.7</td><td>0.613813386725</td><td>-0.004163</td><td>0.08619</td><td>Paso abierto aceptado</td></tr><tr><td>3</td><td>Newton controlado</td><td>0.626475</td><td>0.7</td><td>0.626475177531</td><td>-9.827e-05</td><td>0.01266</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Newton controlado</td><td>0.626789</td><td>0.7</td><td>0.62678881711</td><td>-5.92e-08</td><td>0.0003136</td><td>Paso abierto aceptado</td></tr><tr><td>5</td><td>Biseccion</td><td>0.626789</td><td>0.626789</td><td>0.626789006274</td><td>1.644e-13</td><td>1.892e-07</td><td>Evita falso estancamiento</td></tr><tr><td>6</td><td>Regula-Falsi</td><td>0.626789</td><td>0.626789</td><td>0.626788911692</td><td>-2.96e-08</td><td>9.458e-08</td><td>Interpolacion aceptada</td></tr><tr><td>7</td><td>Evaluacion directa</td><td>0.626789</td><td>0.626789</td><td>0.626789006273</td><td>0</td><td>9.458e-08</td><td>Raiz exacta</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F14 - Polinomio de quinto grado</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>2.0199891864747</strong></span>
+                <span>Error abs.: <strong>3.553e-15</strong></span>
+                <span>Costo: <strong>22</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f14.png' alt='Convergencia F14'><figcaption>Convergencia y error aproximado para F14</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,192.0 145.3,28.0 262.7,59.7 380.0,61.2 497.3,61.2 614.7,61.2 732.0,61.2" class="line-main" />
+      <polyline points="28.0,28.0 145.3,35.8 262.7,161.8 380.0,190.6 497.3,192.0 614.7,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Newton controlado</td><td>1.925</td><td>2.05</td><td>1.925</td><td>-2.033</td><td>0.125</td><td>Paso abierto aceptado</td></tr><tr><td>2</td><td>Newton controlado</td><td>1.925</td><td>2.04408</td><td>2.04408151189</td><td>0.6582</td><td>0.1191</td><td>Paso abierto aceptado</td></tr><tr><td>3</td><td>Newton controlado</td><td>1.925</td><td>2.02108</td><td>2.02108193448</td><td>0.02852</td><td>0.023</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Newton controlado</td><td>1.925</td><td>2.01999</td><td>2.01999157626</td><td>6.223e-05</td><td>0.00109</td><td>Paso abierto aceptado</td></tr><tr><td>5</td><td>Newton controlado</td><td>1.925</td><td>2.01999</td><td>2.0199891865</td><td>6.739e-10</td><td>2.39e-06</td><td>Paso abierto aceptado</td></tr><tr><td>6</td><td>Newton controlado</td><td>2.01999</td><td>2.01999</td><td>2.01998918647</td><td>-7.105e-15</td><td>2.588e-11</td><td>Paso abierto aceptado</td></tr><tr><td>7</td><td>Cierre validado</td><td>2.01999</td><td>2.01999</td><td>2.01998918647</td><td>8.882e-15</td><td>4.441e-16</td><td>Criterio de parada sin falso positivo</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F15 - Exponencial amortiguada oscilatoria</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>0.49973766656903</strong></span>
+                <span>Error abs.: <strong>4.441e-16</strong></span>
+                <span>Costo: <strong>13</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f15.png' alt='Convergencia F15'><figcaption>Convergencia y error aproximado para F15</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,28.0 262.7,192.0 497.3,192.0 732.0,192.0" class="line-main" />
+      <polyline points="28.0,28.0 262.7,191.6 497.3,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Newton controlado</td><td>0.4</td><td>0.5</td><td>0.5</td><td>-0.001</td><td>0.1</td><td>Paso abierto aceptado</td></tr><tr><td>2</td><td>Newton controlado</td><td>0.499738</td><td>0.5</td><td>0.499737597466</td><td>2.635e-07</td><td>0.0002624</td><td>Paso abierto aceptado</td></tr><tr><td>3</td><td>Newton controlado</td><td>0.499738</td><td>0.499738</td><td>0.499737666569</td><td>-3.747e-13</td><td>6.91e-08</td><td>Paso abierto aceptado</td></tr><tr><td>4</td><td>Cierre validado</td><td>0.499738</td><td>0.499738</td><td>0.499737666569</td><td>1.184e-16</td><td>9.831e-14</td><td>Criterio de parada sin falso positivo</td></tr></tbody></table>
+            </section>
+            
+            <section class="case">
+              <h2>F16 - Arcotangente desplazada</h2>
+              <p class='note'>Se usa el intervalo de Funciones_Prueba.txt; el PDF muestra [-1000, 1000], que no contiene la raiz.</p>
+              <div class="metrics">
+                <span>Raiz estimada: <strong>1250.5503346721</strong></span>
+                <span>Error abs.: <strong>6.821e-13</strong></span>
+                <span>Costo: <strong>103</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f16.png' alt='Convergencia F16'><figcaption>Convergencia y error aproximado para F16</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,28.0 50.7,118.4 73.4,166.5 96.1,192.0 118.8,178.4 141.5,172.1 164.3,175.0 187.0,173.4 209.7,172.7 232.4,173.0 255.1,172.8 277.8,172.8 300.5,172.8 323.2,172.8 345.9,172.8 368.6,172.8 391.4,172.8 414.1,172.8 436.8,172.8 459.5,172.8 482.2,172.8 504.9,172.8 527.6,172.8 550.3,172.8 573.0,172.8 595.7,172.8 618.5,172.8 641.2,172.8 663.9,172.8 686.6,172.8 709.3,172.8 732.0,172.8" class="line-main" />
+      <polyline points="28.0,28.0 50.7,115.2 73.4,151.2 96.1,170.3 118.8,180.5 141.5,186.6 164.3,189.5 187.0,190.7 209.7,191.4 232.4,191.7 255.1,191.8 277.8,191.9 300.5,192.0 323.2,192.0 345.9,192.0 368.6,192.0 391.4,192.0 414.1,192.0 436.8,192.0 459.5,192.0 482.2,192.0 504.9,192.0 527.6,192.0 550.3,192.0 573.0,192.0 595.7,192.0 618.5,192.0 641.2,192.0 663.9,192.0 686.6,192.0 709.3,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Regula-Falsi</td><td>0</td><td>5000</td><td>5000</td><td>1.471</td><td>5000</td><td>Interpolacion aceptada</td></tr><tr><td>2</td><td>Regula-Falsi</td><td>0</td><td>2658.78</td><td>2658.78468392</td><td>1.47</td><td>2341</td><td>Interpolacion aceptada</td></tr><tr><td>3</td><td>Regula-Falsi</td><td>0</td><td>1414.03</td><td>1414.02682248</td><td>1.465</td><td>1245</td><td>Interpolacion aceptada</td></tr><tr><td>4</td><td>Regula-Falsi</td><td>753.321</td><td>1414.03</td><td>753.320991684</td><td>-1.669</td><td>660.7</td><td>Interpolacion aceptada</td></tr><tr><td>5</td><td>Regula-Falsi</td><td>1105.19</td><td>1414.03</td><td>1105.19179041</td><td>-1.664</td><td>351.9</td><td>Interpolacion aceptada</td></tr><tr><td>6</td><td>Regula-Falsi</td><td>1105.19</td><td>1269.44</td><td>1269.44262041</td><td>1.418</td><td>164.3</td><td>Interpolacion aceptada</td></tr><tr><td>7</td><td>Regula-Falsi</td><td>1193.86</td><td>1269.44</td><td>1193.8646128</td><td>-1.653</td><td>75.58</td><td>Interpolacion aceptada</td></tr><tr><td>8</td><td>Regula-Falsi</td><td>1234.54</td><td>1269.44</td><td>1234.54419256</td><td>-1.608</td><td>40.68</td><td>Interpolacion aceptada</td></tr><tr><td>9</td><td>Newton controlado</td><td>1234.54</td><td>1253.09</td><td>1253.08789386</td><td>1.108</td><td>18.54</td><td>Paso abierto aceptado</td></tr><tr><td>10</td><td>Regula-Falsi</td><td>1244.26</td><td>1253.09</td><td>1244.26268937</td><td>-1.511</td><td>8.825</td><td>Interpolacion aceptada</td></tr><tr><td>11</td><td>Newton controlado</td><td>1249.35</td><td>1253.09</td><td>1249.35279294</td><td>-0.9317</td><td>5.09</td><td>Paso abierto aceptado</td></tr><tr><td>12</td><td>Newton controlado</td><td>1249.35</td><td>1251.4</td><td>1251.40488909</td><td>0.6623</td><td>2.052</td><td>Paso abierto aceptado</td></tr><tr><td>13</td><td>Newton controlado</td><td>1250.14</td><td>1251.4</td><td>1250.13785265</td><td>-0.4026</td><td>1.267</td><td>Paso abierto aceptado</td></tr><tr><td>14</td><td>Newton controlado</td><td>1250.14</td><td>1250.58</td><td>1250.57948336</td><td>0.02877</td><td>0.4416</td><td>Paso abierto aceptado</td></tr><tr><td>15</td><td>Newton controlado</td><td>1250.55</td><td>1250.58</td><td>1250.55022946</td><td>-0.0001042</td><td>0.02925</td><td>Paso abierto aceptado</td></tr><tr><td>16</td><td>Newton controlado</td><td>1250.55</td><td>1250.55</td><td>1250.55033468</td><td>1.19e-08</td><td>0.0001052</td><td>Paso abierto aceptado</td></tr><tr><td>17</td><td>Regula-Falsi</td><td>1250.55</td><td>1250.55</td><td>1250.55033467</td><td>-1.391e-12</td><td>1.202e-08</td><td>Interpolacion aceptada</td></tr><tr><td>18</td><td>Biseccion</td><td>1250.55</td><td>1250.55</td><td>1250.55033467</td><td>-4.045e-14</td><td>1.364e-12</td><td>Paso de seguridad</td></tr></tbody></table><p class='muted'>Se muestran 18 de 32 iteraciones.</p>
+            </section>
+            
+            <section class="case">
+              <h2>F17 - Saturacion racional con intervalo grande</h2>
+              
+              <div class="metrics">
+                <span>Raiz estimada: <strong>9998.9999999977</strong></span>
+                <span>Error abs.: <strong>2.281e-09</strong></span>
+                <span>Costo: <strong>76</strong></span>
+                <span>Estado: <strong>exitosa</strong></span>
+              </div>
+              <figure><img src='../graficos/convergencia_f17.png' alt='Convergencia F17'><figcaption>Convergencia y error aproximado para F17</figcaption></figure>
+              
+    <svg viewBox="0 0 760 220" class="chart" role="img" aria-label="Evolucion de aproximaciones">
+      <rect x="0" y="0" width="760" height="220" rx="6" class="chart-bg" />
+      <line x1="28" y1="192" x2="732" y2="192" class="axis" />
+      <line x1="28" y1="28" x2="28" y2="192" class="axis" />
+      <polyline points="28.0,28.0 57.3,115.5 86.7,159.2 116.0,181.1 145.3,192.0 174.7,183.8 204.0,184.8 233.3,185.2 262.7,185.4 292.0,185.4 321.3,185.4 350.7,185.4 380.0,185.4 409.3,185.4 438.7,188.7 468.0,185.4 497.3,187.1 526.7,185.4 556.0,185.4 585.3,185.4 614.7,185.4 644.0,185.4 673.3,185.4 702.7,185.4 732.0,185.4" class="line-main" />
+      <polyline points="28.0,28.0 57.3,110.0 86.7,151.0 116.0,171.5 145.3,181.8 174.7,184.3 204.0,191.0 233.3,191.6 262.7,191.9 292.0,191.9 321.3,192.0 350.7,192.0 380.0,192.0 409.3,192.0 438.7,188.9 468.0,188.9 497.3,190.5 526.7,190.5 556.0,192.0 585.3,192.0 614.7,192.0 644.0,192.0 673.3,192.0 702.7,192.0 732.0,192.0" class="line-soft" />
+    </svg>
+    <p class="legend"><span class="main-dot"></span>x_k <span class="soft-dot"></span>error aproximado reescalado</p>
+    
+              <table><thead><tr><th>k</th><th>Metodo</th><th>a</th><th>b</th><th>x nuevo</th><th>f(x)</th><th>Error aprox.</th><th>Alerta</th></tr></thead><tbody><tr><td>1</td><td>Biseccion</td><td>0</td><td>100000</td><td>100000</td><td>9e-05</td><td>1e+05</td><td>Reestabilizacion por arrastre de extremo</td></tr><tr><td>2</td><td>Biseccion</td><td>0</td><td>50000</td><td>50000</td><td>8e-05</td><td>5e+04</td><td>Reestabilizacion por arrastre de extremo</td></tr><tr><td>3</td><td>Biseccion</td><td>0</td><td>25000</td><td>25000</td><td>6e-05</td><td>2.5e+04</td><td>Reestabilizacion por arrastre de extremo</td></tr><tr><td>4</td><td>Biseccion</td><td>0</td><td>12500</td><td>12500</td><td>2.001e-05</td><td>1.25e+04</td><td>Reestabilizacion por arrastre de extremo</td></tr><tr><td>5</td><td>Regula-Falsi</td><td>6250</td><td>12500</td><td>6250</td><td>-5.997e-05</td><td>6250</td><td>Interpolacion aceptada</td></tr><tr><td>6</td><td>Regula-Falsi</td><td>6250</td><td>10936.6</td><td>10936.6249</td><td>8.572e-06</td><td>4687</td><td>Interpolacion aceptada</td></tr><tr><td>7</td><td>Regula-Falsi</td><td>6250</td><td>10350.5</td><td>10350.515575</td><td>3.396e-06</td><td>586.1</td><td>Interpolacion aceptada</td></tr><tr><td>8</td><td>Regula-Falsi</td><td>6250</td><td>10130.8</td><td>10130.7831891</td><td>1.301e-06</td><td>219.7</td><td>Interpolacion aceptada</td></tr><tr><td>9</td><td>Regula-Falsi</td><td>6250</td><td>10048.4</td><td>10048.4055176</td><td>4.916e-07</td><td>82.38</td><td>Interpolacion aceptada</td></tr><tr><td>10</td><td>Regula-Falsi</td><td>6250</td><td>10017.5</td><td>10017.5221285</td><td>1.849e-07</td><td>30.88</td><td>Interpolacion aceptada</td></tr><tr><td>11</td><td>Regula-Falsi</td><td>6250</td><td>10005.9</td><td>10005.943946</td><td>6.939e-08</td><td>11.58</td><td>Interpolacion aceptada</td></tr><tr><td>12</td><td>Regula-Falsi</td><td>6250</td><td>10001.6</td><td>10001.6032854</td><td>2.603e-08</td><td>4.341</td><td>Interpolacion aceptada</td></tr><tr><td>13</td><td>Regula-Falsi</td><td>6250</td><td>9999.98</td><td>9999.97597168</td><td>9.759e-09</td><td>1.627</td><td>Interpolacion aceptada</td></tr><tr><td>14</td><td>Biseccion</td><td>6250</td><td>9999.37</td><td>9999.36589179</td><td>3.659e-09</td><td>0.6101</td><td>Reestabilizacion por arrastre de extremo</td></tr><tr><td>15</td><td>Regula-Falsi</td><td>8124.68</td><td>9999.37</td><td>8124.68294589</td><td>-2.307e-05</td><td>1875</td><td>Interpolacion aceptada</td></tr><tr><td>16</td><td>Biseccion</td><td>8124.68</td><td>9999.07</td><td>9999.06857973</td><td>6.858e-10</td><td>1874</td><td>Reestabilizacion por arrastre de extremo</td></tr><tr><td>17</td><td>Regula-Falsi</td><td>9061.88</td><td>9999.07</td><td>9061.87576281</td><td>-1.034e-05</td><td>937.2</td><td>Interpolacion aceptada</td></tr><tr><td>18</td><td>Regula-Falsi</td><td>9061.88</td><td>9999.01</td><td>9999.00642677</td><td>6.427e-11</td><td>937.1</td><td>Interpolacion aceptada</td></tr></tbody></table><p class='muted'>Se muestran 18 de 25 iteraciones.</p>
+            </section>
+            
+  </main>
+</body>
+</html>

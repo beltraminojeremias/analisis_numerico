@@ -1,0 +1,23 @@
+{
+  "estado": "completo",
+  "cantidad": 12,
+  "archivos": [
+    "imagenes/version_2_r2/figuras/01_diagrama.png",
+    "imagenes/version_2_r2/figuras/02_trayectoria.png",
+    "imagenes/version_2_r2/figuras/03_escala_rapidez.png",
+    "imagenes/version_2_r2/figuras/04_modelos_mapa.png",
+    "imagenes/version_2_r2/figuras/05_modelos_plano.png",
+    "imagenes/version_2_r2/figuras/06_componentes.png",
+    "imagenes/version_2_r2/figuras/07_arco_cuerda.png",
+    "imagenes/version_2_r2/figuras/08_cuadros_ab.png",
+    "imagenes/version_2_r2/figuras/09_validacion_ab.png",
+    "imagenes/version_2_r2/figuras/10_suavizado_real.png",
+    "imagenes/version_2_r2/figuras/11_dinamica_real.png",
+    "imagenes/version_2_r2/figuras/12_validacion_real.png"
+  ],
+  "cuadros_figura_8": {
+    "A": "Resultados de referencia/cuadros/caso_A_cuadro_180.png",
+    "B": "Resultados de referencia/cuadros/caso_B_cuadro_180.png"
+  },
+  "validaciones_figuras_9_y_12": "Archivos validacion_A/B/4.npz de la carpeta de resultados."
+}

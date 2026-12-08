@@ -1,0 +1,67 @@
+{
+  "version": "TP4 R2 - código documentado - corrección de figuras",
+  "fecha": "2026-09-08",
+  "informe_base": "Informe TP4 - Version 2 R2.docx",
+  "sha256_informe": "1701667a3fb22850beb8837b2002dd6e965308c5936ded456d28eadac7bbb157",
+  "modulos": {
+    "tp4_analisis.py": {
+      "sha256_original": "dcdb2677e2e473a93d6e7b22c365358341bc37477baa926fed1648aef39494a2",
+      "sha256_entrega": "5cbc4af61e633bb3b55966f38e7853f1f8db30834cf76ea816ce91115946a501",
+      "operaciones_numericas_conservadas_ast": true,
+      "ajustes_ejecucion_y_figuras": true
+    },
+    "tp4_revision_r2.py": {
+      "sha256_original": "a140f5ab4030038cca4368f0700fd769df6a0fd3adb34effcedbf25699492f57",
+      "sha256_entrega": "2cdaf14f5972139d5d30a0c2f1fcd86e8b1549c0713fee6b4c46cf1a65950c45",
+      "operaciones_numericas_conservadas_ast": true,
+      "ajustes_ejecucion_y_figuras": true
+    },
+    "verificar_informe_r2.py": {
+      "sha256_original": "d45c168363eb277affbfed0f1de4464b7befc3577488a2ae251ff3f3647549fc",
+      "sha256_entrega": "812deba66cfb88fd40737e3f6e94f7b8c493cb1ada57635156538d65bc81e17b",
+      "operaciones_numericas_conservadas_ast": true,
+      "ajustes_ejecucion_y_figuras": false
+    },
+    "exportar_polinomios_r2.py": {
+      "sha256_original": "2ad53cbfe1bd23a961d1e65d060eacb1d6f46c51e8867c492dcb04333f9908ab",
+      "sha256_entrega": "f8e52310db85e2697f97e2eb50c8d20f7e41bf09e4c90eb93b06857894ab8513",
+      "operaciones_numericas_conservadas_ast": true,
+      "ajustes_ejecucion_y_figuras": false
+    },
+    "figuras_informe_r2.py": {
+      "sha256_original": "4fd5bc9cac86f963ca304f2a8069084a62e39f83376f89b356ad811c887a42e3",
+      "sha256_entrega": "64511b5f214baaf840c5770e9d27df895bfaec8136b807a32d2826a1bde9b6dc",
+      "operaciones_numericas_conservadas_ast": true,
+      "ajustes_ejecucion_y_figuras": true
+    }
+  },
+  "documentacion": {
+    "tp4_analisis.py": {
+      "lineas": 858,
+      "lineas_comentadas": 118,
+      "funciones_y_clases_documentadas": 26
+    },
+    "tp4_revision_r2.py": {
+      "lineas": 453,
+      "lineas_comentadas": 79,
+      "funciones_y_clases_documentadas": 4
+    },
+    "verificar_informe_r2.py": {
+      "lineas": 60,
+      "lineas_comentadas": 11,
+      "funciones_y_clases_documentadas": 1
+    },
+    "exportar_polinomios_r2.py": {
+      "lineas": 246,
+      "lineas_comentadas": 23,
+      "funciones_y_clases_documentadas": 4
+    },
+    "figuras_informe_r2.py": {
+      "lineas": 353,
+      "lineas_comentadas": 30,
+      "funciones_y_clases_documentadas": 3
+    }
+  },
+  "seleccion": "Se conservan las operaciones del flujo R2. Se excluyen programas y funciones de antecedentes no usados por R2; en verificar_informe_r2 se entrega spline_natural.",
+  "lineas": "TRAZABILIDAD_LINEAS.csv relaciona líneas originales con la copia comentada. Una línea original compacta puede expandirse a varias."
+}
